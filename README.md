@@ -82,6 +82,9 @@ If `ADMIN_PASSWORD` is empty, a random password is generated and printed once by
 - All state-changing actions use POST, PUT or DELETE with CSRF protection.
 - Login is rate limited (5 attempts per email + IP).
 - Third-party scripts are pinned and loaded with Subresource Integrity.
+- Item and package names never land inside inline JavaScript strings: option lists come from `<template>` elements and chart data from `@json`, so a crafted name cannot run script in an employee's browser.
+- Employees can only edit or delete their own transactions from today; admin pages return `403` for them.
+- Tests in `tests/Feature` cover these rules. CI runs them plus `composer audit` and `npm audit`.
 
 ## 📁 Project structure
 

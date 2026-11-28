@@ -16,12 +16,14 @@ class DashboardController extends Controller
             ->whereYear('created_at', $now->year)
             ->whereMonth('created_at', $now->month);
 
+        // Grouped in PHP so the query stays portable across MySQL and SQLite.
         $incomePerDay = $thisMonth()
             ->where('type', Transaction::TYPE_INCOME)
-            ->selectRaw('DAY(created_at) AS date, SUM(total) AS total')
-            ->groupBy(DB::raw('DAY(created_at)'))
-            ->orderBy('date')
-            ->get();
+            ->get(['created_at', 'total'])
+            ->groupBy(fn ($row) => (int) $row->created_at->day)
+            ->sortKeys()
+            ->map(fn ($rows, $day) => (object) ['date' => $day, 'total' => (int) $rows->sum('total')])
+            ->values();
 
         $packages = Transaction::query()
             ->where('type', Transaction::TYPE_INCOME)

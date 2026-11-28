@@ -172,11 +172,7 @@
     var myLineChart = new Chart(areaChart, {
         type: 'line',
         data: {
-            labels: [
-                    @foreach ($date_per_month as $data)
-                        {{ $data->date }},
-                @endforeach
-            ],
+            labels: @json($date_per_month->map(fn ($d) => (int) $d->date)->values()),
             datasets: [{
                 label: "Pemasukan",
                 lineTension: 0.3,
@@ -190,11 +186,7 @@
                 pointHoverBorderColor: "rgba(78, 115, 223, 1)",
                 pointHitRadius: 10,
                 pointBorderWidth: 2,
-                data: [
-                        @foreach ($income_per_day as $data)
-                            {{ $data->total }},
-                    @endforeach
-                ],
+                data: @json($income_per_day->map(fn ($d) => (int) $d->total)->values()),
             }],
         },
         options: {
@@ -272,18 +264,9 @@
     var myPieChart = new Chart(pieChart, {
         type: 'doughnut',
         data: {
-            labels: [
-                    @foreach ($packages as $package)
-                '{{ $package->package->name }}',
-                @endforeach
-                // 'tes','tesss','tes','tesss','tes','tesss'
-            ],
+            labels: @json($packages->map(fn ($p) => $p->package?->name ?? '-')->values()),
             datasets: [{
-                data: [
-                    @foreach ($package_best_selling as $pbs)
-                            {{ $pbs->qty }},
-                    @endforeach
-                ],
+                data: @json($package_best_selling->map(fn ($p) => (int) $p->qty)->values()),
                 backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#e74a3b', '#f6c23e', '#f8f9fc',
                     '#5a5c69'
                 ],

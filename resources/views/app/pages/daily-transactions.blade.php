@@ -117,7 +117,7 @@
                                             <span class="input-group-text font-weight-bold" id="basic-addon1">Rp.</span>
                                         </div>
                                         <input type="text" class="form-control bg-white" aria-describedby="basic-addon1"
-                                            id="subtotalIncome" name="subtotalIncome[]" value="{{ old('subtotal') }}"
+                                            id="subtotalIncome" name="subtotalIncome[]"
                                             placeholder="Sub Total" readonly required>
                                     </div>
                                 </div>
@@ -175,7 +175,7 @@
                                             <span class="input-group-text font-weight-bold" id="basic-addon1">Rp.</span>
                                         </div>
                                         <input type="number" class="form-control bg-white" aria-describedby="basic-addon1"
-                                            id="subtotal" name="subtotalExpense[]" value="{{ old('subtotal') }}"
+                                            id="subtotal" name="subtotalExpense[]"
                                             placeholder="Sub Total" required>
                                     </div>
                                 </div>
@@ -263,6 +263,19 @@
     </div>
     @endforeach
     {{-- end of modal edit data --}}
+
+    {{-- Option lists for dynamically added rows. Rendered as HTML (escaped by Blade) and
+         cloned by JS, so item/package names never end up inside a JS template literal. --}}
+    <template id="item-options">
+        @foreach ($items as $item)
+            <option value="{{ $item->id }}">{{ $item->name }}</option>
+        @endforeach
+    </template>
+    <template id="package-options">
+        @foreach ($packages as $package)
+            <option value="{{ $package->id }}">{{ $package->name }}</option>
+        @endforeach
+    </template>
 @endsection
 
 @section('javascript')
@@ -317,9 +330,7 @@
                     <div class="col-md-5">
                         <select class="form-control" name="itemExpense[]" id="item" required>
                             <option value="" disabled selected>--- Barang ---</option>
-                            @foreach ($items as $item)
-                                <option value="{{ $item->id }}">{{ $item->name }}</option>
-                            @endforeach
+                            ${document.getElementById('item-options').innerHTML}
                         </select>
                     </div>
                     <div class="col-md-2">
@@ -332,7 +343,7 @@
                                 <span class="input-group-text font-weight-bold" id="basic-addon1">Rp.</span>
                             </div>
                             <input type="number" class="form-control bg-white" aria-describedby="basic-addon1"
-                                id="subtotal" name="subtotalExpense[]" value="{{ old('subtotal') }}"
+                                id="subtotal" name="subtotalExpense[]"
                                 placeholder="Sub Total" required>
                         </div>
                     </div>
@@ -355,9 +366,7 @@
                         <div class="col-md-5">
                             <select class="form-control" name="packageIncome[]" id="packageIncome${i}" required>
                                 <option value="" disabled selected>--- Paket Jasa ---</option>
-                                @foreach ($packages as $package)
-                                    <option value="{{ $package->id }}">{{ $package->name }}</option>
-                                @endforeach
+                                ${document.getElementById('package-options').innerHTML}
                             </select>
                         </div>
                         <div class="col-md-2">
@@ -370,7 +379,7 @@
                                     <span class="input-group-text font-weight-bold" id="basic-addon1">Rp.</span>
                                 </div>
                                 <input type="number" class="form-control bg-white" aria-describedby="basic-addon1"
-                                    id="subtotalIncome${i}" name="subtotalIncome[]" value="{{ old('subtotal') }}"
+                                    id="subtotalIncome${i}" name="subtotalIncome[]"
                                     placeholder="Sub Total" readonly required>
                             </div>
                         </div>
